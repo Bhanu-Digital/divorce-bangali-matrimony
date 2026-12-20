@@ -30,11 +30,14 @@ table{width:100%;border-collapse:collapse;min-width:650px}
 th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #eee;font-size:13px}
 th{color:#806b72;background:#faf7f7}
 .status{padding:6px 9px;border-radius:20px;font-size:11px;background:#fff1d6;color:#98621e}
-button{border:0;border-radius:7px;padding:8px 11px;cursor:pointer;font-weight:bold}
+.status.Approved{background:#e5f5e9;color:#23733a}
+.status.Rejected{background:#fde8e8;color:#a52b2b}
+button{border:0;border-radius:7px;padding:8px 11px;cursor:pointer;font-weight:bold;margin:2px}
 .approve{background:#e5f5e9;color:#23733a}
 .reject{background:#fde8e8;color:#a52b2b}
-.notice{margin-top:20px;padding:14px;background:#fff4dc;border-radius:9px;color:#795b2b;font-size:13px}
+.notice{margin-top:20px;padding:14px;background:#fff4dc;border-radius:9px;color:#795b2b;font-size:13px;line-height:1.6}
 .table-wrap{overflow-x:auto}
+.empty{text-align:center;padding:25px;color:#806b72}
 @media(max-width:850px){
 .layout{display:block}
 aside{width:100%;padding:12px}
@@ -49,8 +52,9 @@ main{padding:17px}
 <body>
 <header>
 <h1>Divorce Bangali Matrimony</h1>
-<p>Admin Control Panel</p>
+<p>Admin Control Panel — Demo Preview</p>
 </header>
+
 <div class="layout">
 <aside>
 <h3>ADMIN MENU</h3>
@@ -61,50 +65,142 @@ main{padding:17px}
 <a href="#reports">Reports</a>
 </nav>
 </aside>
+
 <main id="dashboard">
 <h2>Dashboard Overview</h2>
+
 <div class="cards">
-<div class="card"><h3>Total Members</h3><div class="number">--</div></div>
-<div class="card"><h3>Pending Verification</h3><div class="number">--</div></div>
-<div class="card"><h3>Approved Members</h3><div class="number">--</div></div>
-<div class="card"><h3>Rejected Members</h3><div class="number">--</div></div>
+<div class="card"><h3>Total Members</h3><div class="number" id="total">0</div></div>
+<div class="card"><h3>Pending Verification</h3><div class="number" id="pending">0</div></div>
+<div class="card"><h3>Approved Members</h3><div class="number" id="approved">0</div></div>
+<div class="card"><h3>Rejected Members</h3><div class="number" id="rejected">0</div></div>
 </div>
 
 <section class="section" id="members">
 <h2>Member Management</h2>
 <div class="toolbar">
-<input type="search" placeholder="Search member (demo)">
-<select>
-<option>All Status</option>
-<option>Pending</option>
-<option>Approved</option>
-<option>Rejected</option>
+<input type="search" id="search" placeholder="Search demo member...">
+<select id="filter">
+<option value="All">All Status</option>
+<option value="Pending">Pending</option>
+<option value="Approved">Approved</option>
+<option value="Rejected">Rejected</option>
 </select>
 </div>
+
 <div class="table-wrap">
 <table>
 <thead>
-<tr><th>Name</th><th>Plan</th><th>Location</th><th>Payment</th><th>Status</th><th>Action</th></tr>
+<tr>
+<th>Name</th><th>Plan</th><th>Location</th>
+<th>Payment</th><th>Status</th><th>Action</th>
+</tr>
 </thead>
-<tbody>
-<tr><td>Demo Member</td><td>Marriage</td><td>Demo Location</td><td>Demo Only</td><td><span class="status">Pending</span></td><td>—</td></tr>
-</tbody>
+<tbody id="memberRows"></tbody>
 </table>
 </div>
+
 <div class="notice">
-<strong>Demo Preview:</strong> This dashboard is a visual preview only. No real member information is loaded, and no approval or rejection action is connected.
+<strong>Demo Mode:</strong> এই Dashboard-এ শুধু পরীক্ষামূলক তথ্য আছে।
+Approve/Reject করলে শুধু এই পেজের Demo Data পরিবর্তন হবে।
+কোনো বাস্তব সদস্য, Payment বা Google Sheet পরিবর্তন হবে না।
 </div>
 </section>
 
 <section class="section" id="payments">
 <h2>Payment Management</h2>
-<p>Payment verification will be connected after secure backend setup.</p>
+<p>Real payment verification is not connected.</p>
 </section>
+
 <section class="section" id="reports">
 <h2>Reports</h2>
-<p>Member statistics will appear after secure backend integration.</p>
+<p>Demo member statistics are shown above.</p>
 </section>
 </main>
 </div>
+
+<script>
+const members = [
+ {id:1,name:"Demo Member",plan:"Marriage",location:"Demo Location",payment:"Demo Only",status:"Pending"},
+ {id:2,name:"Sample User",plan:"Life Partner",location:"Kolkata",payment:"Demo Only",status:"Approved"},
+ {id:3,name:"Test Member",plan:"Marriage",location:"Howrah",payment:"Demo Only",status:"Rejected"}
+];
+
+function updateStats(){
+ document.getElementById("total").textContent=members.length;
+ document.getElementById("pending").textContent=members.filter(m=>m.status==="Pending").length;
+ document.getElementById("approved").textContent=members.filter(m=>m.status==="Approved").length;
+ document.getElementById("rejected").textContent=members.filter(m=>m.status==="Rejected").length;
+}
+
+function renderMembers(){
+ const search=document.getElementById("search").value.toLowerCase();
+ const filter=document.getElementById("filter").value;
+ const filtered=members.filter(m=>
+  m.name.toLowerCase().includes(search) &&
+  (filter==="All" || m.status===filter)
+ );
+
+ const tbody=document.getElementById("memberRows");
+ tbody.innerHTML="";
+
+ if(!filtered.length){
+  tbody.innerHTML='<tr><td colspan="6" class="empty">No demo members found</td></tr>';
+  return;
+ }
+
+ filtered.forEach(m=>{
+  const tr=document.createElement("tr");
+  const cells=[m.name,m.plan,m.location,m.payment];
+  cells.forEach(value=>{
+   const td=document.createElement("td");
+   td.textContent=value;
+   tr.appendChild(td);
+  });
+
+  const statusTd=document.createElement("td");
+  const badge=document.createElement("span");
+  badge.className="status "+m.status;
+  badge.textContent=m.status;
+  statusTd.appendChild(badge);
+  tr.appendChild(statusTd);
+
+  const actionTd=document.createElement("td");
+
+  if(m.status==="Pending"){
+   const approve=document.createElement("button");
+   approve.className="approve";
+   approve.textContent="Approve";
+   approve.onclick=()=>changeStatus(m.id,"Approved");
+
+   const reject=document.createElement("button");
+   reject.className="reject";
+   reject.textContent="Reject";
+   reject.onclick=()=>changeStatus(m.id,"Rejected");
+
+   actionTd.append(approve,reject);
+  }else{
+   actionTd.textContent="No action";
+  }
+
+  tr.appendChild(actionTd);
+  tbody.appendChild(tr);
+ });
+}
+
+function changeStatus(id,status){
+ const member=members.find(m=>m.id===id);
+ if(!member)return;
+ member.status=status;
+ updateStats();
+ renderMembers();
+}
+
+document.getElementById("search").addEventListener("input",renderMembers);
+document.getElementById("filter").addEventListener("change",renderMembers);
+
+updateStats();
+renderMembers();
+</script>
 </body>
 </html>
