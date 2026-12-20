@@ -7,23 +7,61 @@
 <title>Admin Dashboard | Divorce Bangali Matrimony</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f5f1f0;color:#302126;font-family:Arial,sans-serif}
-header{background:#581d30;color:#fff;padding:22px}
-main{max-width:1050px;margin:30px auto;padding:15px}
-h1{font-size:25px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px}
-.card{background:white;padding:22px;border-radius:12px;box-shadow:0 3px 15px #0001}
-.card h3{font-size:14px;color:#806b72}
-.number{font-size:30px;color:#8c5632;font-weight:bold}
-.notice{background:#fff4dc;padding:15px;border-radius:9px;margin-top:22px}
+body{margin:0;font-family:Arial,sans-serif;background:#f7f3f2;color:#38232b}
+header{background:#581d30;color:white;padding:20px 28px}
+header h1{margin:0;font-size:23px}
+header p{margin:7px 0 0;color:#ead8de}
+.layout{display:flex;min-height:calc(100vh - 85px)}
+aside{width:230px;background:#401322;color:white;padding:25px 15px}
+aside h3{color:#d9b477;font-size:13px;margin:0 10px 20px}
+nav a{display:block;padding:13px 12px;margin:6px 0;color:#f4e9ec;text-decoration:none;border-radius:8px}
+nav a.active,nav a:hover{background:#71364b}
+main{flex:1;padding:28px;min-width:0}
+h2{margin-top:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:16px}
+.card{background:white;padding:21px;border-radius:13px;box-shadow:0 3px 14px #0000000c;border:1px solid #eee5e5}
+.card h3{font-size:13px;color:#806b72;margin:0 0 14px}
+.number{font-size:29px;font-weight:bold;color:#8c5632}
+.section{background:white;margin-top:25px;padding:22px;border-radius:13px;box-shadow:0 3px 14px #0000000c}
+.toolbar{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0}
+input,select{padding:12px;border:1px solid #e4d8dc;border-radius:8px;font-size:14px}
+input{flex:1;min-width:180px}
+table{width:100%;border-collapse:collapse;min-width:650px}
+th,td{text-align:left;padding:14px 10px;border-bottom:1px solid #eee;font-size:13px}
+th{color:#806b72;background:#faf7f7}
+.status{padding:6px 9px;border-radius:20px;font-size:11px;background:#fff1d6;color:#98621e}
+button{border:0;border-radius:7px;padding:8px 11px;cursor:pointer;font-weight:bold}
+.approve{background:#e5f5e9;color:#23733a}
+.reject{background:#fde8e8;color:#a52b2b}
+.notice{margin-top:20px;padding:14px;background:#fff4dc;border-radius:9px;color:#795b2b;font-size:13px}
+.table-wrap{overflow-x:auto}
+@media(max-width:850px){
+.layout{display:block}
+aside{width:100%;padding:12px}
+nav{display:flex;overflow-x:auto}
+nav a{white-space:nowrap}
+.cards{grid-template-columns:repeat(2,minmax(120px,1fr))}
+main{padding:17px}
+}
+@media(max-width:430px){.cards{grid-template-columns:1fr 1fr}.number{font-size:24px}}
 </style>
 </head>
 <body>
 <header>
 <h1>Divorce Bangali Matrimony</h1>
-<p>Admin Dashboard</p>
+<p>Admin Control Panel</p>
 </header>
-<main>
+<div class="layout">
+<aside>
+<h3>ADMIN MENU</h3>
+<nav>
+<a class="active" href="#dashboard">Dashboard</a>
+<a href="#members">Members</a>
+<a href="#payments">Payments</a>
+<a href="#reports">Reports</a>
+</nav>
+</aside>
+<main id="dashboard">
 <h2>Dashboard Overview</h2>
 <div class="cards">
 <div class="card"><h3>Total Members</h3><div class="number">--</div></div>
@@ -31,10 +69,42 @@ h1{font-size:25px}
 <div class="card"><h3>Approved Members</h3><div class="number">--</div></div>
 <div class="card"><h3>Rejected Members</h3><div class="number">--</div></div>
 </div>
-<div class="notice">
-<strong>Admin Dashboard Setup</strong>
-<p>Secure server-side login and member verification connection are not configured yet.</p>
+
+<section class="section" id="members">
+<h2>Member Management</h2>
+<div class="toolbar">
+<input type="search" placeholder="Search member (demo)">
+<select>
+<option>All Status</option>
+<option>Pending</option>
+<option>Approved</option>
+<option>Rejected</option>
+</select>
 </div>
+<div class="table-wrap">
+<table>
+<thead>
+<tr><th>Name</th><th>Plan</th><th>Location</th><th>Payment</th><th>Status</th><th>Action</th></tr>
+</thead>
+<tbody>
+<tr><td>Demo Member</td><td>Marriage</td><td>Demo Location</td><td>Demo Only</td><td><span class="status">Pending</span></td><td>—</td></tr>
+</tbody>
+</table>
+</div>
+<div class="notice">
+<strong>Demo Preview:</strong> This dashboard is a visual preview only. No real member information is loaded, and no approval or rejection action is connected.
+</div>
+</section>
+
+<section class="section" id="payments">
+<h2>Payment Management</h2>
+<p>Payment verification will be connected after secure backend setup.</p>
+</section>
+<section class="section" id="reports">
+<h2>Reports</h2>
+<p>Member statistics will appear after secure backend integration.</p>
+</section>
 </main>
+</div>
 </body>
 </html>
