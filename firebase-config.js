@@ -6,7 +6,7 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "তোমার আসল API KEY",
+  apiKey: "তAIzaSyDzuPa-wXpk6aFl02DtUFlokpF2TSW_4bI",
   authDomain: "divorce-bangali-matrimony.firebaseapp.com",
   projectId: "divorce-bangali-matrimony",
   storageBucket: "divorce-bangali-matrimony.firebasestorage.app",
