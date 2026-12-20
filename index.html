@@ -1,59 +1,472 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Divorce Bangali Matrimony 0.2 — নতুন জীবনের জন্য সম্মানজনক ও গোপনীয়তার সঙ্গে উপযুক্ত জীবনসঙ্গী খোঁজার সহায়তা।">
-<title>Divorce Bangali Matrimony 0.2 | নতুন জীবনের নতুন শুরু</title>
+<meta name="description" content="Divorce Bangali Matrimony - সম্মান ও বিশ্বাসের সঙ্গে নতুন জীবনসঙ্গী খুঁজুন।">
+<title>Divorce Bangali Matrimony 0.2</title>
+
 <style>
-:root{--wine:#641d35;--wine2:#8e3451;--gold:#c49a53;--cream:#fffaf5;--ink:#2b2023;--muted:#74666a;--line:#eadedc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,"Noto Sans Bengali",sans-serif;background:var(--cream);color:var(--ink);line-height:1.65}
-.wrap{width:min(1080px,92%);margin:auto}.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:13px 0}.brand{font-weight:800;color:var(--wine);font-size:18px}.nav a,.btn{display:inline-block;text-decoration:none;border-radius:999px;padding:10px 18px;font-weight:700}.nav a{color:var(--wine);border:1px solid var(--line)}.hero{background:linear-gradient(125deg,#4e172b,#7d2b48 65%,#a65a66);color:white;padding:66px 0 58px;text-align:center}.eyebrow{color:#f3d9a6;letter-spacing:1px;font-weight:700}.hero h1{font-size:clamp(30px,5vw,52px);line-height:1.2;margin:14px auto;max-width:850px}.hero p{max-width:720px;margin:0 auto 24px;color:#f8e9e8;font-size:17px}.btn{background:var(--gold);color:#281b1b;border:0;cursor:pointer}.btn.light{background:white;color:var(--wine)}section{padding:48px 0}.section-title{text-align:center;color:var(--wine);font-size:30px;margin:0 0 10px}.sub{text-align:center;color:var(--muted);margin:0 auto 28px;max-width:700px}.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:25px;box-shadow:0 10px 30px #5122380b}.plan-tag{color:var(--wine2);font-weight:800}.price{font-size:42px;color:var(--wine);font-weight:900;margin:8px 0}.valid{color:var(--muted);font-weight:700}.card ul{padding-left:20px;color:#55484b}.card li{margin:7px 0}.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}.step{background:white;border:1px solid var(--line);border-radius:15px;padding:17px 13px;text-align:center}.num{display:grid;place-items:center;margin:0 auto 8px;width:34px;height:34px;border-radius:50%;background:#f5e9e9;color:var(--wine);font-weight:900}.paygrid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start}.qr{min-height:285px;border:2px dashed #c9a9ad;border-radius:18px;background:#fff;padding:24px;display:grid;place-items:center;text-align:center}.qr img{max-width:230px;max-height:230px;object-fit:contain}.qr-note{color:var(--muted);font-size:14px}.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field.full{grid-column:1/-1}label{font-weight:700;color:#49353b;font-size:14px}input,select,textarea{width:100%;padding:12px 13px;border:1px solid #d9cacc;border-radius:10px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:95px;resize:vertical}.hint{font-size:13px;color:var(--muted)}.notice{background:#fff3e5;border-left:4px solid var(--gold);padding:15px 17px;border-radius:10px;color:#59453b}.submit{width:100%;padding:14px;border:0;border-radius:12px;background:var(--wine);color:white;font-size:16px;font-weight:800;cursor:pointer}.footer{background:#321521;color:#f5e9e8;padding:28px 0;text-align:center}.footer small{color:#d9c6ca}.disclaimer{font-size:13px;color:var(--muted);margin-top:16px}
-@media(max-width:760px){.plans,.paygrid{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}.form{grid-template-columns:1fr}.field.full{grid-column:auto}.hero{padding:48px 0}.nav{flex-wrap:wrap}.brand{font-size:16px}}
+:root {
+  --wine:#641d35;
+  --wine2:#8e3451;
+  --gold:#c49a53;
+  --cream:#fffaf5;
+  --ink:#2b2023;
+  --muted:#74666a;
+  --line:#eadedc;
+}
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:Arial,"Noto Sans Bengali",sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+}
+.wrap { width:min(1080px,92%); margin:auto; }
+header {
+  background:white;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:5;
+}
+.nav {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:13px 0;
+  gap:12px;
+}
+.brand { font-weight:800; color:var(--wine); }
+a { text-decoration:none; }
+.btn {
+  display:inline-block;
+  background:var(--gold);
+  color:#281b1b;
+  padding:11px 19px;
+  border-radius:30px;
+  font-weight:700;
+  border:0;
+  cursor:pointer;
+}
+.hero {
+  background:linear-gradient(125deg,#4e172b,#7d2b48 65%,#a65a66);
+  color:white;
+  text-align:center;
+  padding:65px 0;
+}
+.hero h1 {
+  font-size:clamp(30px,5vw,50px);
+  line-height:1.25;
+}
+.hero p { max-width:720px; margin:15px auto 25px; }
+.eyebrow { color:#f3d9a6; font-weight:bold; }
+section { padding:48px 0; }
+.section-title {
+  text-align:center;
+  color:var(--wine);
+  font-size:30px;
+  margin:0 0 10px;
+}
+.sub {
+  text-align:center;
+  color:var(--muted);
+  margin:0 auto 28px;
+}
+.plans,.paygrid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+.card {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:24px;
+  box-shadow:0 10px 30px #5122380b;
+}
+.plan-tag { color:var(--wine2); font-weight:800; }
+.price { font-size:42px; color:var(--wine); font-weight:900; }
+.valid { color:var(--muted); font-weight:bold; }
+.card li { margin:7px 0; }
+.steps {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px;
+}
+.step {
+  background:white;
+  border:1px solid var(--line);
+  border-radius:14px;
+  padding:15px 10px;
+  text-align:center;
+}
+.num {
+  display:grid;
+  place-items:center;
+  margin:auto auto 8px;
+  width:34px;
+  height:34px;
+  border-radius:50%;
+  background:#f5e9e9;
+  color:var(--wine);
+  font-weight:bold;
+}
+.qr {
+  border:2px dashed #c9a9ad;
+  border-radius:18px;
+  background:white;
+  padding:22px;
+  text-align:center;
+}
+.qr img {
+  width:230px;
+  max-width:100%;
+  height:auto;
+  object-fit:contain;
+}
+.form {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+}
+.field { display:flex; flex-direction:column; gap:6px; }
+.full { grid-column:1/-1; }
+label { font-weight:bold; font-size:14px; }
+input,select,textarea {
+  width:100%;
+  padding:12px;
+  border:1px solid #d9cacc;
+  border-radius:10px;
+  background:white;
+  font:inherit;
+}
+textarea { min-height:90px; }
+.hint { font-size:13px; color:var(--muted); }
+.submit {
+  width:100%;
+  padding:15px;
+  border:0;
+  border-radius:12px;
+  background:var(--wine);
+  color:white;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.notice {
+  background:#fff3e5;
+  border-left:4px solid var(--gold);
+  padding:15px;
+  border-radius:10px;
+  margin-top:20px;
+}
+#status { margin-top:12px; font-weight:bold; }
+.footer {
+  background:#321521;
+  color:#f5e9e8;
+  padding:28px 0;
+  text-align:center;
+}
+@media(max-width:760px) {
+  .plans,.paygrid,.form { grid-template-columns:1fr; }
+  .steps { grid-template-columns:1fr 1fr; }
+  .full { grid-column:auto; }
+  .hero { padding:45px 0; }
+}
 </style>
 </head>
+
 <body>
-<header class="top"><div class="wrap nav"><div class="brand">💞 Divorce Bangali Matrimony 0.2</div><a href="#register">Register Now</a></div></header>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">💞 Divorce Bangali Matrimony 0.2</div>
+    <a class="btn" href="#register">Register Now</a>
+  </div>
+</header>
+
 <main>
-<section class="hero"><div class="wrap">
-<div class="eyebrow">A NEW BEGINNING • A RESPECTFUL CONNECTION</div>
-<h1>নতুন জীবনের পথে,<br>আপনার পছন্দের জীবনসঙ্গী খুঁজুন</h1>
-<p>সম্মান, বিশ্বাস ও পারস্পরিক সম্মতির ভিত্তিতে উপযুক্ত Match খুঁজতে আমাদের Membership নিন। আপনার Biodata যাচাই করে উপযুক্ত প্রোফাইল পাওয়া গেলে দুই পক্ষের সম্মতিতে যোগাযোগের ব্যবস্থা করা হবে।</p>
-<a class="btn light" href="#plans">Membership দেখুন</a> <a class="btn" href="#register">রেজিস্ট্রেশন করুন</a>
-</div></section>
-<section id="plans"><div class="wrap">
-<h2 class="section-title">Membership Plans</h2><p class="sub">আপনার প্রয়োজন অনুযায়ী একটি Membership বেছে নিন।</p>
-<div class="plans">
-<div class="card"><div class="plan-tag">💍 MARRIAGE MEMBERSHIP</div><div class="price">₹899</div><div class="valid">Validity: 6 Months</div><ul><li>Online Registration & Biodata Profile</li><li>Profile verification</li><li>পছন্দ অনুযায়ী Match খোঁজার চেষ্টা</li><li>উপযুক্ত Match পাওয়া গেলে যোগাযোগের ব্যবস্থা</li></ul><a class="btn" href="#payment">এই Plan নিন</a></div>
-<div class="card"><div class="plan-tag">❤️ LIFE PARTNER MEMBERSHIP</div><div class="price">₹1,399</div><div class="valid">Validity: 1 Year</div><ul><li>Online Registration & Biodata Profile</li><li>Profile verification</li><li>পছন্দ অনুযায়ী Life Partner খোঁজার চেষ্টা</li><li>উপযুক্ত Match পাওয়া গেলে যোগাযোগের ব্যবস্থা</li></ul><a class="btn" href="#payment">এই Plan নিন</a></div>
-</div><p class="disclaimer">Membership ফি Match বা বিয়ে নিশ্চিত করে না। উপযুক্ত প্রোফাইল পাওয়া, তথ্য যাচাই এবং উভয় পক্ষের সম্মতির ওপর যোগাযোগ নির্ভর করবে।</p>
-</div></section>
-<section style="background:#f7efed"><div class="wrap"><h2 class="section-title">কীভাবে কাজ করবে?</h2><p class="sub">সহজ পাঁচটি ধাপে Registration থেকে Matching Process।</p>
-<div class="steps"><div class="step"><div class="num">1</div><b>Plan Select</b><div class="hint">Membership বেছে নিন</div></div><div class="step"><div class="num">2</div><b>Payment</b><div class="hint">QR দিয়ে টাকা পাঠান</div></div><div class="step"><div class="num">3</div><b>Biodata</b><div class="hint">Online Form পূরণ করুন</div></div><div class="step"><div class="num">4</div><b>Verification</b><div class="hint">তথ্য যাচাই করা হবে</div></div><div class="step"><div class="num">5</div><b>Matching</b><div class="hint">সম্মতি নিয়ে যোগাযোগ</div></div></div>
-</div></section>
-<section id="payment"><div class="wrap"><h2 class="section-title">Payment & Registration</h2><p class="sub">প্রথমে Membership Fee Payment করুন। তারপর নিচের Biodata Form পূরণ করুন।</p>
-<div class="paygrid"><div class="card"><h3 style="color:var(--wine);margin-top:0">Scan & Pay</h3><div class="qr"><div><div style="font-size:42px">▦</div><b>আপনার Payment QR Code এখানে বসবে</b><p class="qr-note">আপনার আসল QR Code ছবিটি HTML ফাইলে যুক্ত না করা পর্যন্ত এখানে Placeholder দেখা যাবে।</p></div></div><p class="hint">Payment করার আগে Plan ও Amount ভালো করে মিলিয়ে নিন। Payment-এর Transaction ID Form-এ লিখুন।</p></div>
-<div class="card" id="register"><h3 style="color:var(--wine);margin-top:0">Online Biodata Form</h3>
-<form class="form" onsubmit="event.preventDefault();alert('এটি একটি demo form। তথ্য Admin-এর কাছে পাঠাতে WhatsApp নম্বর বা secure form backend যুক্ত করতে হবে। এখনো Submit করলে তথ্য কোথাও সংরক্ষণ বা পাঠানো হবে না।');">
-<div class="field full"><label>Membership Plan *</label><select required><option value="">Select Membership</option><option>Marriage Membership – ₹899 (6 Months)</option><option>Life Partner Membership – ₹1,399 (1 Year)</option></select></div>
-<div class="field"><label>Full Name *</label><input required placeholder="আপনার নাম"></div>
-<div class="field"><label>Age *</label><input required type="number" min="18" max="100" placeholder="১৮ বা তার বেশি"></div>
-<div class="field"><label>Gender *</label><select required><option value="">Select</option><option>পুরুষ</option><option>মহিলা</option><option>অন্যান্য / বলতে অনিচ্ছুক</option></select></div>
-<div class="field"><label>Current Location *</label><input required placeholder="City / District"></div>
-<div class="field"><label>Education</label><input placeholder="শিক্ষাগত যোগ্যতা"></div>
-<div class="field"><label>Occupation</label><input placeholder="পেশা"></div>
-<div class="field"><label>Marital / Divorce Status *</label><select required><option value="">Select</option><option>Divorced</option><option>Widowed</option><option>Separated</option><option>Other</option></select></div>
-<div class="field"><label>Children (ঐচ্ছিক)</label><input placeholder="প্রয়োজনে সংক্ষেপে লিখুন"></div>
-<div class="field"><label>WhatsApp Number *</label><input required type="tel" placeholder="আপনার নম্বর"></div>
-<div class="field"><label>Transaction ID *</label><input required placeholder="Payment reference / UTR"></div>
-<div class="field full"><label>About Yourself</label><textarea placeholder="নিজের সম্পর্কে সংক্ষেপে লিখুন"></textarea></div>
-<div class="field full"><label>Partner Preference</label><textarea placeholder="বয়স, লোকেশন, পছন্দ ও প্রত্যাশা"></textarea></div>
-<div class="field full"><label><input type="checkbox" required style="width:auto"> আমি নিশ্চিত করছি যে আমার বয়স ১৮ বছর বা তার বেশি, দেওয়া তথ্য সঠিক এবং আমার তথ্য যাচাই ও Matching-এর জন্য ব্যবহারে সম্মতি দিচ্ছি।</label></div>
-<div class="field full"><button class="submit" type="submit">Submit Biodata (Demo)</button><div class="hint">নোট: এটি এখন Demo Form; আপনার WhatsApp নম্বর বা secure form backend যুক্ত না করা পর্যন্ত তথ্য পাঠাবে না।</div></div>
-</form></div></div>
-<div class="notice" style="margin-top:22px"><b>Privacy & Safety:</b> আপনার Biodata ও যোগাযোগের তথ্য গোপনীয়ভাবে ব্যবহারের কথা। অন্য সদস্যের সঙ্গে ছবি, ফোন নম্বর বা ব্যক্তিগত তথ্য শেয়ার করার আগে সংশ্লিষ্ট ব্যক্তির স্পষ্ট সম্মতি নেওয়া হবে। কারও পরিচয়, বৈবাহিক অবস্থা ও তথ্য নিজ দায়িত্বে যাচাই করুন; টাকা পাঠানোর আগে অফিসিয়াল তথ্য নিশ্চিত করুন।</div>
-</div></section>
-<section style="padding-top:10px"><div class="wrap"><h2 class="section-title">গুরুত্বপূর্ণ শর্তাবলি</h2><div class="card"><ul><li>Membership কেবল ১৮ বছর বা তার বেশি বয়সীদের জন্য।</li><li>Membership সক্রিয় হওয়ার সময় Payment ও Biodata যাচাইয়ের পর গণনা হবে—এটি Admin-এর চূড়ান্ত নীতিতে উল্লেখ করতে হবে।</li><li>Membership নিলেই নির্দিষ্ট সময়ে Match, বিয়ে বা Life Partner নিশ্চিত নয়।</li><li>যোগাযোগের আগে উভয় পক্ষের সম্মতি নেওয়া হবে।</li><li>Refund, cancellation এবং data deletion policy প্রকাশের আগে স্পষ্টভাবে নির্ধারণ করুন।</li><li>কোনো সদস্যের ব্যক্তিগত তথ্য অনুমতি ছাড়া প্রকাশ বা বিক্রি করা হবে না।</li></ul></div></div></section>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">A NEW BEGINNING • A RESPECTFUL CONNECTION</div>
+    <h1>নতুন জীবনের পথে,<br>আপনার পছন্দের জীবনসঙ্গী খুঁজুন</h1>
+    <p>
+      সম্মান, বিশ্বাস ও পারস্পরিক সম্মতির ভিত্তিতে
+      উপযুক্ত জীবনসঙ্গী খুঁজতে আমাদের Membership নিন।
+      আপনার Biodata যাচাই করে উপযুক্ত Profile পাওয়া গেলে
+      দুই পক্ষের সম্মতিতে যোগাযোগের ব্যবস্থা করা হবে।
+    </p>
+    <a class="btn" href="#plans">Membership দেখুন</a>
+    <a class="btn" href="#register">Registration করুন</a>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2 class="section-title">Membership Plans</h2>
+    <p class="sub">আপনার প্রয়োজন অনুযায়ী Membership বেছে নিন।</p>
+
+    <div class="plans">
+      <div class="card">
+        <div class="plan-tag">💍 MARRIAGE MEMBERSHIP</div>
+        <div class="price">₹899</div>
+        <div class="valid">Validity: 6 Months</div>
+        <ul>
+          <li>Online Registration & Biodata Profile</li>
+          <li>Profile Verification</li>
+          <li>পছন্দ অনুযায়ী Match খোঁজার চেষ্টা</li>
+          <li>উভয়ের সম্মতিতে যোগাযোগ</li>
+        </ul>
+        <a class="btn" href="#payment">এই Plan নিন</a>
+      </div>
+
+      <div class="card">
+        <div class="plan-tag">❤️ LIFE PARTNER MEMBERSHIP</div>
+        <div class="price">₹1,399</div>
+        <div class="valid">Validity: 1 Year</div>
+        <ul>
+          <li>Online Registration & Biodata Profile</li>
+          <li>Profile Verification</li>
+          <li>পছন্দ অনুযায়ী Life Partner খোঁজার চেষ্টা</li>
+          <li>উভয়ের সম্মতিতে যোগাযোগ</li>
+        </ul>
+        <a class="btn" href="#payment">এই Plan নিন</a>
+      </div>
+    </div>
+
+    <p class="hint">
+      Membership ফি Match বা বিয়ে নিশ্চিত করে না।
+    </p>
+  </div>
+</section>
+
+<section style="background:#f7efed">
+  <div class="wrap">
+    <h2 class="section-title">কীভাবে কাজ করবে?</h2>
+    <p class="sub">Registration থেকে Matching পর্যন্ত পাঁচটি ধাপ।</p>
+
+    <div class="steps">
+      <div class="step"><div class="num">1</div><b>Plan Select</b><div class="hint">Membership বেছে নিন</div></div>
+      <div class="step"><div class="num">2</div><b>Payment</b><div class="hint">QR দিয়ে পেমেন্ট</div></div>
+      <div class="step"><div class="num">3</div><b>Biodata</b><div class="hint">Form পূরণ করুন</div></div>
+      <div class="step"><div class="num">4</div><b>Verification</b><div class="hint">তথ্য যাচাই</div></div>
+      <div class="step"><div class="num">5</div><b>Matching</b><div class="hint">সম্মতি নিয়ে যোগাযোগ</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="payment">
+  <div class="wrap">
+    <h2 class="section-title">Payment & Registration</h2>
+    <p class="sub">
+      প্রথমে Membership Fee Payment করুন।
+      তারপর Biodata Form পূরণ করুন।
+    </p>
+
+    <div class="paygrid">
+
+      <div class="card">
+        <h3 style="color:var(--wine)">Scan & Pay</h3>
+
+        <div class="qr">
+          <img src="./payment-qr.webp" alt="Bhanu Singh Payment QR Code">
+          <p><b>Bhanu Singh</b></p>
+          <p class="hint">UPI ID: bhanusingh01.bs@okicici</p>
+        </div>
+
+        <p class="hint">
+          Marriage Membership: ₹899<br>
+          Life Partner Membership: ₹1,399
+        </p>
+
+        <p class="hint">
+          পেমেন্ট করার আগে সঠিক Amount মিলিয়ে নিন।
+          Transaction ID / UTR Form-এ লিখুন।
+        </p>
+      </div>
+
+      <div class="card" id="register">
+        <h3 style="color:var(--wine)">Online Biodata Form</h3>
+
+        <form
+          class="form"
+          id="biodataForm"
+          action="https://script.google.com/macros/s/AKfycbzcIyb_8AuxitcoQzk9FDD9hULaF5KmroySKmT9F8DSXXlRH_PbM_jBt1g834iUJzvmJg/exec"
+          method="POST"
+          target="hiddenFrame"
+          onsubmit="return submitBiodata()"
+        >
+
+          <div class="field full">
+            <label>Membership Plan *</label>
+            <select name="membershipPlan" id="membershipPlan" required>
+              <option value="">Select Membership</option>
+              <option value="Marriage Membership - 899">
+                Marriage Membership – ₹899 (6 Months)
+              </option>
+              <option value="Life Partner Membership - 1399">
+                Life Partner Membership – ₹1,399 (1 Year)
+              </option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Full Name *</label>
+            <input name="name" required placeholder="আপনার নাম">
+          </div>
+
+          <div class="field">
+            <label>Age *</label>
+            <input name="age" type="number" min="18" max="100" required placeholder="১৮ বা তার বেশি">
+          </div>
+
+          <div class="field">
+            <label>Gender *</label>
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option value="পুরুষ">পুরুষ</option>
+              <option value="মহিলা">মহিলা</option>
+              <option value="অন্যান্য / বলতে অনিচ্ছুক">অন্যান্য / বলতে অনিচ্ছুক</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>Current Location *</label>
+            <input name="location" required placeholder="City / District">
+          </div>
+
+          <div class="field">
+            <label>Education</label>
+            <input name="education" placeholder="শিক্ষাগত যোগ্যতা">
+          </div>
+
+          <div class="field">
+            <label>Occupation</label>
+            <input name="occupation" placeholder="পেশা">
+          </div>
+
+          <div class="field full">
+            <label>Marital / Divorce Status *</label>
+            <select name="maritalStatus" required>
+              <option value="">Select</option>
+              <option value="Divorced">Divorced</option>
+              <option value="Widowed">Widowed</option>
+              <option value="Separated">Separated</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div class="field full">
+            <label>Children (ঐচ্ছিক)</label>
+            <input name="children" placeholder="প্রয়োজনে সংক্ষেপে লিখুন">
+          </div>
+
+          <div class="field full">
+            <label>Transaction ID / UTR *</label>
+            <input name="transactionId" required placeholder="Payment reference / UTR">
+          </div>
+
+          <div class="field full">
+            <label>About Yourself</label>
+            <textarea name="aboutMe" placeholder="নিজের সম্পর্কে সংক্ষেপে লিখুন"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>Partner Preference</label>
+            <textarea name="partnerPreference" placeholder="বয়স, লোকেশন, পছন্দ ও প্রত্যাশা"></textarea>
+          </div>
+
+          <div class="field full">
+            <label>
+              <input type="checkbox" required style="width:auto">
+              আমি নিশ্চিত করছি যে আমার বয়স ১৮ বছর বা তার বেশি,
+              দেওয়া তথ্য সঠিক এবং তথ্য যাচাই ও Matching-এর জন্য
+              ব্যবহারে সম্মতি দিচ্ছি।
+            </label>
+          </div>
+
+          <div class="field full">
+            <button class="submit" id="submitBtn" type="submit">
+              Submit Biodata
+            </button>
+            <div id="status" class="hint" aria-live="polite"></div>
+          </div>
+
+        </form>
+
+        <iframe name="hiddenFrame" id="hiddenFrame" style="display:none"></iframe>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>Privacy & Safety:</b>
+      সদস্যদের ব্যক্তিগত তথ্য গোপনীয়ভাবে ব্যবহার করুন।
+      অন্য কারও সঙ্গে ব্যক্তিগত তথ্য শেয়ার করার আগে
+      সংশ্লিষ্ট ব্যক্তির স্পষ্ট সম্মতি নিন।
+      পেমেন্টের সত্যতা Admin যাচাই করবেন।
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2 class="section-title">গুরুত্বপূর্ণ শর্তাবলি</h2>
+    <div class="card">
+      <ul>
+        <li>Membership কেবল ১৮ বছর বা তার বেশি বয়সীদের জন্য।</li>
+        <li>Payment ও Biodata যাচাইয়ের পর Membership সক্রিয় হবে।</li>
+        <li>Membership নিলেই Match বা বিয়ে নিশ্চিত নয়।</li>
+        <li>যোগাযোগের আগে উভয় পক্ষের সম্মতি নেওয়া হবে।</li>
+        <li>Payment করার আগে Refund ও Cancellation Policy জেনে নিন।</li>
+        <li>কারও ব্যক্তিগত তথ্য অনুমতি ছাড়া প্রকাশ করা হবে না।</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 </main>
-<footer class="footer"><div class="wrap"><b>Divorce Bangali Matrimony 0.2</b><p>সম্মান • বিশ্বাস • নতুন জীবনের সম্ভাবনা</p><small>© 2026 Divorce Bangali Matrimony 0.2. All rights reserved.</small></div></footer>
-</body></html>
+
+<footer class="footer">
+  <div class="wrap">
+    <b>Divorce Bangali Matrimony 0.2</b>
+    <p>সম্মান • বিশ্বাস • নতুন জীবনের সম্ভাবনা</p>
+    <small>© 2026 Divorce Bangali Matrimony 0.2</small>
+  </div>
+</footer>
+
+<script>
+function submitBiodata() {
+  const form = document.getElementById("biodataForm");
+  const age = Number(form.elements["age"].value);
+
+  if (age < 18) {
+    alert("শুধুমাত্র ১৮ বছর বা তার বেশি বয়সীরা Registration করতে পারবেন।");
+    return false;
+  }
+
+  const button = document.getElementById("submitBtn");
+  const status = document.getElementById("status");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+
+  status.textContent =
+    "আপনার Form পাঠানো হচ্ছে। Google Sheet-এ তথ্য জমা হয়েছে কি না Admin যাচাই করবেন।";
+
+  setTimeout(function() {
+    button.disabled = false;
+    button.textContent = "Submit Biodata";
+  }, 8000);
+
+  return true;
+}
+</script>
+
+</body>
+</html>
