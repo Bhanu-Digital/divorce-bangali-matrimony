@@ -7,7 +7,7 @@ const firebaseConfig = {
   projectId: "YOUR_PROJECT_ID",
   storageBucket: "YOUR_STORAGE_BUCKET",
   messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "1:286707630184:web:6c9747c0f1b944bfe6fbdd"
+  appId: "AIzaSyDzuPa-wXpk6aFl02DtUFlokpF2TSW_4bI"
 };
 
 const app = initializeApp(firebaseConfig);
